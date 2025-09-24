@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m            # idle timeout; user is logged out after 30 minutes of inactivity
+      cookie:
+        name: SESSION         # default for Spring Session; keep unless a custom name is needed
+        http-only: true       # helps mitigate XSS cookie theft
+        secure: false         # set true in HTTPS environments
+        same-site: Lax        # Lax works well for same-site SPAs and Postman
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sessiondb
+    username: postgres
+    password: prajwal@31
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.jdbc.time_zone: UTC
+    open-in-view: false
+
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: always   # dev only
+      cleanup-cron: "0 */5 * * * *" # delete expired sessions every 5 minutes (default is every minute)
+    # Optional: namespace for session attributes serialization (advanced)
+    # serialization:
+    #   whitelisted-packages: "com.example.sessionpoc"
+
+# CORS kept for SPA use; not used by Postman
+app:
+  cors:
+    allowed-origins: "http://localhost:4200"

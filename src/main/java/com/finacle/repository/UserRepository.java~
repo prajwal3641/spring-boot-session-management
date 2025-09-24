@@ -1,0 +1,2 @@
+package com.finacle.repository;public interface UserRepository {
+}

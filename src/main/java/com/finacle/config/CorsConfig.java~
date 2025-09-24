@@ -1,0 +1,2 @@
+package com.finacle.config;public class CorsConfig {
+}
